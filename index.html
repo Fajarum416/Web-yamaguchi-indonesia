@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPK Yamaguchi Indonesia - Gerbang Anda Menuju Jepang & Korea</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Exo+2:wght@700&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFFFFF;
+            color: #333333;
+        }
+        .font-logo {
+            font-family: 'Exo 2', sans-serif;
+        }
+        /* Custom Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DD1F26;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D8A941;
+        }
+        /* Pola Asanoha (hemp leaf) khas Jepang */
+        .japanese-pattern {
+            background-color: #ffffff;
+            opacity: 0.9;
+            background-image: radial-gradient(#D8A941 1px, transparent 1px), radial-gradient(#D8A941 1px, #ffffff 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        /* Custom styles for the timeline */
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2.5rem;
+            padding-left: 2.5rem;
+        }
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.25rem;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            background-color: #DD1F26;
+            border: 4px solid #fde8e8;
+            z-index: 10;
+        }
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 0.6875rem; /* (1.5rem - 2px) / 2 */
+            top: 1.75rem;
+            width: 2px;
+            height: 100%;
+            background-color: #fde8e8;
+        }
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        .modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        /* Ensure content is not hidden before AOS is initialized */
+        [data-aos] {
+            opacity: 0;
+            transition-property: transform, opacity;
+        }
+        /* Gallery Lightbox styles */
+        #gallery-lightbox {
+            transition: opacity 0.3s ease;
+        }
+        #gallery-lightbox img {
+            max-height: 80vh;
+            max-width: 90vw;
+        }
+        .wave-divider {
+            position: relative;
+            background: #FFFFFF;
+        }
+        .wave {
+            position: absolute;
+            top: -1px;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        .wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 80px;
+        }
+        .wave .shape-fill {
+            fill: #FFFFFF;
+        }
+
+        /* CSS untuk Galeri Otomatis */
+        .scroller {
+            /* Lebar scroller akan mengikuti parentnya (max-w-[1200px]) */
+            overflow: hidden;
+            -webkit-mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+            mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent);
+        }
+        .scroller__inner {
+            display: flex;
+            gap: 1rem;
+            width: max-content;
+            animation: scroll 40s linear infinite;
+        }
+        .scroller[data-direction="right"] .scroller__inner {
+            animation-direction: reverse;
+        }
+        .scroller:hover .scroller__inner {
+            animation-play-state: paused;
+        }
+        @keyframes scroll {
+            to {
+                transform: translate(calc(-50% - 0.5rem));
+            }
+        }
+        .scroller__img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .scroller__img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-transparent">
+        <div class="max-w-[1200px] mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="https://placehold.co/40x40/DD1F26/ffffff?text=Y" alt="Logo LPK Yamaguchi" class="h-10 w-10 rounded-full">
+                <span class="text-2xl font-bold text-white font-logo tracking-wide transition-colors duration-300">
+                    LPK YAMAGUCHI
+                </span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="tentang-kami.html" class="main-nav-item text-white hover:text-slate-200 transition-colors duration-300">Tentang Kami</a>
+                <div class="relative">
+                    <button id="kelas-dropdown-button" class="main-nav-item text-white hover:text-slate-200 transition-colors duration-300 flex items-center gap-1">
+                        Kelas
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="kelas-dropdown-menu" class="absolute hidden bg-white mt-2 py-2 w-48 rounded-lg shadow-xl">
+                        <a href="kelas-jepang.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Kelas Bahasa Jepang</a>
+                        <a href="kelas-korea.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Kelas Bahasa Korea</a>
+                    </div>
+                </div>
+                <a href="#program" class="main-nav-item text-white hover:text-slate-200 transition-colors duration-300">Program</a>
+                <a href="#alur" class="main-nav-item text-white hover:text-slate-200 transition-colors duration-300">Alur</a>
+                <a href="#testimoni" class="main-nav-item text-white hover:text-slate-200 transition-colors duration-300">Testimoni</a>
+                <a href="#galeri" class="main-nav-item text-white hover:text-slate-200 transition-colors duration-300">Galeri</a>
+                <a href="#alamat" class="main-nav-item text-white hover:text-slate-200 transition-colors duration-300">Alamat</a>
+            </nav>
+            <a href="#daftar" class="hidden md:block bg-white text-[#DD1F26] px-5 py-2 rounded-full hover:bg-slate-200 transition-all duration-300 transform hover:scale-105 shadow hover:shadow-lg">
+                Daftar Sekarang
+            </a>
+            <button id="mobile-menu-button" class="md:hidden text-white transition-colors duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4">
+            <a href="tentang-kami.html" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Tentang Kami</a>
+            <div class="py-2">
+                <span class="font-semibold text-slate-800">Kelas</span>
+                <a href="kelas-jepang.html" class="block py-2 pl-4 text-sm text-slate-500 hover:text-[#DD1F26]">Bahasa Jepang</a>
+                <a href="kelas-korea.html" class="block py-2 pl-4 text-sm text-slate-500 hover:text-[#DD1F26]">Bahasa Korea</a>
+            </div>
+            <a href="#program" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Program</a>
+            <a href="#alur" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Alur</a>
+            <a href="#testimoni" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Testimoni</a>
+            <a href="#galeri" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Galeri</a>
+            <a href="#alamat" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Alamat</a>
+            <a href="#daftar" class="block mt-4 w-full text-center bg-[#DD1F26] text-white px-5 py-2 rounded-full hover:bg-[#D8A941]">
+                Daftar Sekarang
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative h-screen w-full flex items-center justify-center text-center text-white">
+            <!-- Slide 1 -->
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-1000 opacity-0">
+                <div class="absolute inset-0 bg-black opacity-50"></div>
+                <img src="https://images.postfiles.org/M/2024/07/20/osaka-castle.jpg" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/e2e8f0/4a5568?text=Gambar+Tidak+Ditemukan';"
+                     alt="Pemandangan Kastil Osaka di Jepang" class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="relative z-10 max-w-2xl px-6">
+                        <h1 class="text-4xl md:text-6xl font-bold drop-shadow-lg">Wujudkan Impian Anda di Luar Negeri</h1>
+                        <p class="mt-4 text-lg md:text-xl mx-auto drop-shadow-md">Bersama LPK Yamaguchi Indonesia, kami siapkan Anda untuk belajar dan bekerja di Jepang & Korea.</p>
+                        <a href="#program" class="mt-8 inline-block bg-[#DD1F26] text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-[#D8A941] transition-colors duration-300 transform hover:scale-105 shadow-lg">
+                            Lihat Program Kami
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-1000 opacity-0">
+                <div class="absolute inset-0 bg-black opacity-50"></div>
+                <img src="https://placehold.co/1920x1080/ef4444/ffffff?text=Suasana+Kelas" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/e2e8f0/4a5568?text=Gambar+Tidak+Ditemukan';"
+                     alt="Suasana kelas bahasa" class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center justify-center">
+                     <div class="relative z-10 max-w-2xl px-6">
+                        <h1 class="text-4xl md:text-6xl font-bold drop-shadow-lg">Pendidikan Bahasa Intensif</h1>
+                        <p class="mt-4 text-lg md:text-xl mx-auto drop-shadow-md">Kurikulum terstruktur untuk membantu Anda menguasai bahasa Jepang & Korea dengan cepat dan efektif.</p>
+                        <a href="#alur" class="mt-8 inline-block bg-[#DD1F26] text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-[#D8A941] transition-colors duration-300 transform hover:scale-105 shadow-lg">
+                            Lihat Alur Belajar
+                        </a>
+                    </div>
+                </div>
+            </div>
+             <!-- Slide 3 -->
+            <div class="hero-slide absolute inset-0 w-full h-full transition-opacity duration-1000 opacity-0">
+                <div class="absolute inset-0 bg-black opacity-50"></div>
+                <img src="https://placehold.co/1920x1080/22c55e/ffffff?text=Keberangkatan+Siswa" 
+                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/e2e8f0/4a5568?text=Gambar+Tidak+Ditemukan';"
+                     alt="Siswa berangkat ke luar negeri" class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center justify-center">
+                     <div class="relative z-10 max-w-2xl px-6">
+                        <h1 class="text-4xl md:text-6xl font-bold drop-shadow-lg">Jaminan Penempatan Kerja</h1>
+                        <p class="mt-4 text-lg md:text-xl mx-auto drop-shadow-md">Kami bekerjasama dengan puluhan perusahaan terpercaya untuk memastikan masa depan karir Anda.</p>
+                        <a href="#kerjasama" class="mt-8 inline-block bg-[#DD1F26] text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-[#D8A941] transition-colors duration-300 transform hover:scale-105 shadow-lg">
+                            Lihat Rekanan Kami
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel Dots -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex space-x-3" id="hero-dots">
+                <!-- Dots will be generated by JS -->
+            </div>
+        </section>
+        
+        <div class="wave-divider">
+            <div class="wave">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Statistik Section -->
+        <section id="statistik" class="py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="bg-white p-8 lg:p-12 rounded-2xl shadow-lg flex flex-col lg:flex-row items-center gap-8 lg:gap-12" data-aos="fade-up">
+                    <div class="lg:w-1/3 text-center lg:text-left">
+                        <h2 class="text-3xl md:text-4xl font-bold text-black">Terbukti & Terpercaya</h2>
+                        <p class="mt-4 text-[#333333]">Angka-angka ini adalah bukti komitmen dan keberhasilan kami dalam membantu ratusan siswa meraih impian mereka.</p>
+                    </div>
+                    <div class="lg:w-2/3 grid grid-cols-2 gap-8 w-full">
+                        <div class="text-center">
+                            <p class="text-4xl md:text-5xl font-bold text-[#DD1F26] counter" data-target="450">0</p>
+                            <p class="text-[#333333] mt-1">Siswa Berangkat ke Jepang</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-4xl md:text-5xl font-bold text-[#D8A941] counter" data-target="120">0</p>
+                            <p class="text-[#333333] mt-1">Siswa Aktif (Jepang)</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-4xl md:text-5xl font-bold text-[#DD1F26] counter" data-target="50">0</p>
+                            <p class="text-[#333333] mt-1">Siswa Berangkat ke Korea</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-4xl md:text-5xl font-bold text-[#D8A941] counter" data-target="30">0</p>
+                            <p class="text-[#333333] mt-1">Siswa Aktif (Korea)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Visa Section -->
+        <section id="program" class="py-20 japanese-pattern">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-black">Program Unggulan Kami</h2>
+                    <p class="mt-3 text-[#333333] max-w-2xl mx-auto">Kami menyediakan berbagai program visa kerja dan magang. Klik pada program untuk melihat detail biaya dan persyaratan.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Program Cards -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://placehold.co/600x400/DD1F26/ffffff?text=SSW" alt="Tokutei Ginou" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow text-center items-center">
+                            <h3 class="text-xl font-bold mb-2 text-black">🇯🇵 Tokutei Ginou (SSW)</h3>
+                            <p class="text-[#333333] mb-6 flex-grow text-sm">Program visa kerja untuk tenaga kerja asing dengan keahlian spesifik di 14 sektor industri di Jepang.</p>
+                            <button data-program="ssw" class="open-modal-button mt-auto w-full bg-[#DD1F26] text-white px-4 py-2 rounded-lg hover:bg-[#D8A941] transition-colors">Lihat Detail</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://placehold.co/600x400/DD1F26/ffffff?text=Magang" alt="Magang" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow text-center items-center">
+                            <h3 class="text-xl font-bold mb-2 text-black">🇯🇵 Ginou Jisshu (Magang)</h3>
+                            <p class="text-[#333333] mb-6 flex-grow text-sm">Program magang teknis untuk transfer teknologi, keterampilan, dan pengetahuan dari Jepang ke Indonesia.</p>
+                            <button data-program="magang" class="open-modal-button mt-auto w-full bg-[#DD1F26] text-white px-4 py-2 rounded-lg hover:bg-[#D8A941] transition-colors">Lihat Detail</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="300">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://placehold.co/600x400/DD1F26/ffffff?text=Engineer" alt="Engineer" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow text-center items-center">
+                            <h3 class="text-xl font-bold mb-2 text-black">🇯🇵 Engineer (Teknik)</h3>
+                            <p class="text-[#333333] mb-6 flex-grow text-sm">Visa kerja profesional untuk lulusan D3/S1 Teknik yang ingin berkarir di perusahaan Jepang.</p>
+                            <button data-program="engineer" class="open-modal-button mt-auto w-full bg-[#DD1F26] text-white px-4 py-2 rounded-lg hover:bg-[#D8A941] transition-colors">Lihat Detail</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="400">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://placehold.co/600x400/DD1F26/ffffff?text=Sekolah" alt="Sekolah Bahasa" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow text-center items-center">
+                            <h3 class="text-xl font-bold mb-2 text-black">🇯🇵 Nihonggo Gakkou</h3>
+                            <p class="text-[#333333] mb-6 flex-grow text-sm">Bimbingan lengkap untuk melanjutkan pendidikan di sekolah bahasa atau universitas di Jepang.</p>
+                            <button data-program="studi" class="open-modal-button mt-auto w-full bg-[#DD1F26] text-white px-4 py-2 rounded-lg hover:bg-[#D8A941] transition-colors">Lihat Detail</button>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden group transition-all duration-300 hover:shadow-2xl hover:-translate-y-2" data-aos="fade-up" data-aos-delay="500">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://placehold.co/600x400/DD1F26/ffffff?text=Korea" alt="Kerja ke Korea" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow text-center items-center">
+                            <h3 class="text-xl font-bold mb-2 text-black">🇰🇷 Kerja ke Korea (G to G)</h3>
+                            <p class="text-[#333333] mb-6 flex-grow text-sm">Program resmi pemerintah untuk bekerja di sektor manufaktur dan perikanan di Korea Selatan via visa E-9.</p>
+                            <button data-program="korea" class="open-modal-button mt-auto w-full bg-[#DD1F26] text-white px-4 py-2 rounded-lg hover:bg-[#D8A941] transition-colors">Lihat Detail</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alur Program Section -->
+        <section id="alur" class="py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-6 relative z-10">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-black">Alur Program Kami</h2>
+                    <p class="mt-3 text-[#333333] max-w-2xl mx-auto">Proses yang jelas dan terstruktur untuk memastikan kesuksesan Anda.</p>
+                </div>
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <!-- Timeline Items -->
+                        <div class="timeline-item" data-aos="fade-left"><h4 class="font-bold text-lg text-slate-800 mb-1">1. Pendaftaran & Konsultasi</h4><p class="text-[#333333]">Mengisi formulir pendaftaran dan sesi konsultasi gratis untuk menentukan program yang paling cocok.</p></div>
+                        <div class="timeline-item" data-aos="fade-left" data-aos-delay="100"><h4 class="font-bold text-lg text-slate-800 mb-1">2. Pelatihan Bahasa & Ujian</h4><p class="text-[#333333]">Pelatihan intensif bahasa (Jepang/Korea) dan persiapan ujian sertifikasi yang dibutuhkan (JLPT/EPS-TOPIK).</p></div>
+                        <div class="timeline-item" data-aos="fade-left" data-aos-delay="200"><h4 class="font-bold text-lg text-slate-800 mb-1">3. Pencocokan & Kontrak Kerja</h4><p class="text-[#333333]">Proses interview (Jepang) atau sending data (Korea) hingga mendapatkan kontrak kerja resmi.</p></div>
+                        <div class="timeline-item" data-aos="fade-left" data-aos-delay="300"><h4 class="font-bold text-lg text-slate-800 mb-1">4. Pengurusan Dokumen & Visa</h4><p class="text-[#333333]">Kami bantu proses pengurusan CoE, visa, dan dokumen penting lainnya.</p></div>
+                        <div class="timeline-item" data-aos="fade-left" data-aos-delay="400"><h4 class="font-bold text-lg text-slate-800 mb-1">5. Keberangkatan & Pendampingan</h4><p class="text-[#333333]">Persiapan akhir sebelum keberangkatan dan pendampingan saat tiba di negara tujuan.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimoni Section -->
+        <section id="testimoni" class="py-20 bg-[#001839] text-white">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold">Apa Kata Alumni Kami</h2>
+                    <p class="mt-3 text-slate-300 max-w-2xl mx-auto">Cerita sukses mereka adalah bukti nyata dari kualitas program kami.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white/10 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://placehold.co/100x100/DD1F26/ffffff?text=A" alt="Alumni 1" class="w-24 h-24 rounded-full mx-auto -mt-20 border-4 border-[#001839]">
+                        <p class="text-center text-slate-300 italic mt-6">"Pelatihan di LPK Yamaguchi sangat intensif dan efektif. Saya merasa sangat siap saat tiba di Jepang. Terima kasih!"</p>
+                        <p class="text-center font-bold text-white mt-4">- Ahmad S.</p>
+                        <p class="text-center text-sm text-[#D8A941]">Tokutei Ginou, Tokyo</p>
+                    </div>
+                    <div class="bg-white/10 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://placehold.co/100x100/D8A941/ffffff?text=B" alt="Alumni 2" class="w-24 h-24 rounded-full mx-auto -mt-20 border-4 border-[#001839]">
+                        <p class="text-center text-slate-300 italic mt-6">"Prosesnya sangat transparan dan dibantu sampai tuntas. Saya tidak pernah merasa kebingungan selama pengurusan dokumen."</p>
+                        <p class="text-center font-bold text-white mt-4">- Budi H.</p>
+                        <p class="text-center text-sm text-[#D8A941]">Ginou Jisshu, Osaka</p>
+                    </div>
+                    <div class="bg-white/10 p-8 rounded-xl" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://placehold.co/100x100/DD1F26/ffffff?text=C" alt="Alumni 3" class="w-24 h-24 rounded-full mx-auto -mt-20 border-4 border-[#001839]">
+                        <p class="text-center text-slate-300 italic mt-6">"Lingkungan belajarnya sangat mendukung. Para guru sangat sabar dan teman-teman saling membantu. Pengalaman terbaik!"</p>
+                        <p class="text-center font-bold text-white mt-4">- Citra P.</p>
+                        <p class="text-center text-sm text-[#D8A941]">Kerja (G to G), Seoul</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri Section -->
+        <section id="galeri" class="py-20 japanese-pattern">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-black">Galeri Kegiatan</h2>
+                    <p class="mt-3 text-[#333333] max-w-2xl mx-auto">Momen dan kegiatan para siswa kami selama mengikuti program di LPK Yamaguchi Indonesia.</p>
+                </div>
+                
+                <div class="flex flex-col gap-4" data-aos="fade-in">
+                    <!-- Baris 1: Bergulir ke Kiri -->
+                    <div class="scroller" data-direction="left">
+                        <div class="scroller__inner">
+                            <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Suasana+Kelas" alt="Suasana belajar di kelas" class="scroller__img">
+                            <img src="https://placehold.co/600x400/10b981/ffffff?text=Praktik+Bahasa" alt="Praktik percakapan bahasa" class="scroller__img">
+                            <img src="https://placehold.co/600x400/ef4444/ffffff?text=Keberangkatan" alt="Siswa saat akan berangkat" class="scroller__img">
+                            <img src="https://placehold.co/600x400/f97316/ffffff?text=Wisuda+Kelulusan" alt="Acara wisuda kelulusan" class="scroller__img">
+                            <img src="https://placehold.co/600x400/8b5cf6/ffffff?text=Kerja+Tim" alt="Kerja tim dalam kelompok" class="scroller__img">
+                            <img src="https://placehold.co/600x400/ec4899/ffffff?text=Outdoor+Activity" alt="Aktivitas di luar ruangan" class="scroller__img">
+                            <img src="https://placehold.co/600x400/6366f1/ffffff?text=Ujian+Sertifikasi" alt="Pelaksanaan ujian sertifikasi" class="scroller__img">
+                            <!-- Duplikat gambar untuk efek tak terbatas -->
+                            <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Suasana+Kelas" alt="Suasana belajar di kelas" class="scroller__img">
+                            <img src="https://placehold.co/600x400/10b981/ffffff?text=Praktik+Bahasa" alt="Praktik percakapan bahasa" class="scroller__img">
+                            <img src="https://placehold.co/600x400/ef4444/ffffff?text=Keberangkatan" alt="Siswa saat akan berangkat" class="scroller__img">
+                            <img src="https://placehold.co/600x400/f97316/ffffff?text=Wisuda+Kelulusan" alt="Acara wisuda kelulusan" class="scroller__img">
+                            <img src="https://placehold.co/600x400/8b5cf6/ffffff?text=Kerja+Tim" alt="Kerja tim dalam kelompok" class="scroller__img">
+                            <img src="https://placehold.co/600x400/ec4899/ffffff?text=Outdoor+Activity" alt="Aktivitas di luar ruangan" class="scroller__img">
+                            <img src="https://placehold.co/600x400/6366f1/ffffff?text=Ujian+Sertifikasi" alt="Pelaksanaan ujian sertifikasi" class="scroller__img">
+                        </div>
+                    </div>
+                    <!-- Baris 2: Bergulir ke Kanan -->
+                    <div class="scroller" data-direction="right">
+                        <div class="scroller__inner">
+                            <img src="https://placehold.co/600x400/f59e0b/ffffff?text=Budaya+Jepang" alt="Pengenalan budaya Jepang" class="scroller__img">
+                            <img src="https://placehold.co/600x400/14b8a6/ffffff?text=Simulasi+Kerja" alt="Simulasi lingkungan kerja" class="scroller__img">
+                            <img src="https://placehold.co/600x400/84cc16/ffffff?text=Kunjungan+Industri" alt="Kunjungan ke perusahaan" class="scroller__img">
+                            <img src="https://placehold.co/600x400/d946ef/ffffff?text=Presentasi+Siswa" alt="Siswa melakukan presentasi" class="scroller__img">
+                            <img src="https://placehold.co/600x400/0ea5e9/ffffff?text=Konseling+Karir" alt="Sesi konseling karir" class="scroller__img">
+                            <img src="https://placehold.co/600x400/ef4444/ffffff?text=Keakraban+Tim" alt="Momen keakraban tim pengajar dan siswa" class="scroller__img">
+                            <img src="https://placehold.co/600x400/f97316/ffffff?text=Festival+Budaya" alt="Partisipasi dalam festival budaya" class="scroller__img">
+                            <!-- Duplikat gambar untuk efek tak terbatas -->
+                            <img src="https://placehold.co/600x400/f59e0b/ffffff?text=Budaya+Jepang" alt="Pengenalan budaya Jepang" class="scroller__img">
+                            <img src="https://placehold.co/600x400/14b8a6/ffffff?text=Simulasi+Kerja" alt="Simulasi lingkungan kerja" class="scroller__img">
+                            <img src="https://placehold.co/600x400/84cc16/ffffff?text=Kunjungan+Industri" alt="Kunjungan ke perusahaan" class="scroller__img">
+                            <img src="https://placehold.co/600x400/d946ef/ffffff?text=Presentasi+Siswa" alt="Siswa melakukan presentasi" class="scroller__img">
+                            <img src="https://placehold.co/600x400/0ea5e9/ffffff?text=Konseling+Karir" alt="Sesi konseling karir" class="scroller__img">
+                            <img src="https://placehold.co/600x400/ef4444/ffffff?text=Keakraban+Tim" alt="Momen keakraban tim pengajar dan siswa" class="scroller__img">
+                            <img src="https://placehold.co/600x400/f97316/ffffff?text=Festival+Budaya" alt="Partisipasi dalam festival budaya" class="scroller__img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rekan Kerjasama Section -->
+        <section id="kerjasama" class="py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-black">Rekan Kerjasama Kami</h2>
+                    <p class="mt-3 text-[#333333] max-w-2xl mx-auto">Kami bangga bekerjasama dengan lembaga dan perusahaan terpercaya untuk kesuksesan Anda.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://placehold.co/150x80/cccccc/999999?text=LPK+Mitra+Jaya" alt="Logo LPK Mitra Jaya" class="h-12 filter grayscale hover:grayscale-0 transition-all duration-300">
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://placehold.co/150x80/cccccc/999999?text=Sakura+Gakuen" alt="Logo Sakura Gakuen" class="h-12 filter grayscale hover:grayscale-0 transition-all duration-300">
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://placehold.co/150x80/cccccc/999999?text=PT+Global+Mandiri" alt="Logo PT Global Mandiri" class="h-12 filter grayscale hover:grayscale-0 transition-all duration-300">
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://placehold.co/150x80/cccccc/999999?text=Seoul+Connection" alt="Logo Seoul Connection" class="h-12 filter grayscale hover:grayscale-0 transition-all duration-300">
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="500">
+                        <img src="https://placehold.co/150x80/cccccc/999999?text=Asosiasi+Kerja" alt="Logo Asosiasi Kerja" class="h-12 filter grayscale hover:grayscale-0 transition-all duration-300">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Alamat & Kontak Section -->
+        <section id="alamat" class="py-20 bg-gray-50">
+            <div class="max-w-[1200px] mx-auto px-6">
+                <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-black">Kunjungi Kami</h2>
+                    <p class="mt-3 text-[#333333] max-w-2xl mx-auto">Kami siap menyambut Anda di kantor kami untuk konsultasi lebih lanjut.</p>
+                </div>
+                
+                <div class="space-y-12">
+                    <!-- Kartu Alamat 1: Kantor Pusat -->
+                    <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center bg-white p-8 rounded-xl shadow-lg" data-aos="fade-up">
+                        <div class="lg:w-1/2">
+                            <h3 class="text-2xl font-bold mb-4 text-black">LPK Yamaguchi Indonesia (Pusat)</h3>
+                            <p class="text-[#333333] mb-2">
+                                Jl. Pendidikan No. 123, Kecamatan Cerdas,
+                                <br>Kota Harapan, Indonesia 15412
+                            </p>
+                            <div class="mt-4 space-y-2">
+                                <p class="flex items-center text-[#333333]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3 text-[#DD1F26]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(021) 1234-5678</span></p>
+                                <p class="flex items-center text-[#333333]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3 text-[#DD1F26]"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>info@yamaguchi-indonesia.com</span></p>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2 w-full h-80 rounded-lg overflow-hidden shadow-md">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322732!2d106.8195888153492!3d-6.194741395514931!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f42dabe0ab23%3A0x861e622f9664e4a3!2sMonumen%20Nasional!5e0!3m2!1sid!2sid!4v1678889999999!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                    
+                    <!-- Kartu Alamat 2: Kantor Cabang Purwokerto -->
+                    <div class="flex flex-col lg:flex-row-reverse gap-8 lg:gap-12 items-center bg-white p-8 rounded-xl shadow-lg" data-aos="fade-up">
+                        <div class="lg:w-1/2">
+                            <h3 class="text-2xl font-bold mb-4 text-black">LPK Yamaguchi Purwokerto</h3>
+                            <p class="text-[#333333] mb-2">
+                                Jl. Putri Regency,
+                                <br>Purwokerto, Jawa Tengah
+                            </p>
+                            <div class="mt-4 space-y-2">
+                                <p class="flex items-center text-[#333333]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3 text-[#DD1F26]"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>(0281) 987-6543</span></p>
+                                <p class="flex items-center text-[#333333]"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-3 text-[#DD1F26]"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>info.pwt@yamaguchi.com</span></p>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2 w-full h-80 rounded-lg overflow-hidden shadow-md">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3956.353399434851!2d109.2464998153526!3d-7.425819794640698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e655e84591f1b23%3A0x44253c1b4a1b9e4d!2sAlun-Alun%20Purwokerto!5e0!3m2!1sid!2sid!4v1678900000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pendaftaran Section -->
+        <section id="daftar" class="py-20 bg-[#fde8e8]">
+            <div class="max-w-[1200px] mx-auto px-6">
+                 <div class="text-center mb-12" data-aos="fade-up">
+                    <h2 class="text-3xl md:text-4xl font-bold text-black">Daftar Sekarang</h2>
+                    <p class="mt-3 text-[#333333] max-w-2xl mx-auto">Ambil langkah pertama Anda menuju masa depan cerah dengan mengisi formulir di bawah ini.</p>
+                </div>
+                <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-lg" data-aos="zoom-in-up">
+                    <form>
+                        <div class="space-y-6">
+                            <div><label for="nama" class="block text-sm font-medium text-slate-700 mb-1">Nama Lengkap</label><input type="text" id="nama" name="nama" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-[#DD1F26] focus:border-[#DD1F26]" placeholder="Contoh: Budi Santoso"></div>
+                            <div><label for="telepon" class="block text-sm font-medium text-slate-700 mb-1">Nomor Telepon / WhatsApp</label><input type="tel" id="telepon" name="telepon" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-[#DD1F26] focus:border-[#DD1F26]" placeholder="Contoh: 081234567890"></div>
+                            <div><label for="email" class="block text-sm font-medium text-slate-700 mb-1">Alamat Email</label><input type="email" id="email" name="email" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-[#DD1F26] focus:border-[#DD1F26]" placeholder="Contoh: budi.santoso@email.com"></div>
+                            <div><label for="program-pilihan" class="block text-sm font-medium text-slate-700 mb-1">Pilih Program</label><select id="program-pilihan" name="program-pilihan" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-[#DD1F26] focus:border-[#DD1F26] bg-white"><option>🇯🇵 Tokutei Ginou (SSW)</option><option>🇯🇵 Ginou Jisshu (Magang)</option><option>🇯🇵 Nihonggo Gakkou (Sekolah Bahasa Jepang)</option><option>🇯🇵 Engineer (Teknik)</option><option>🇰🇷 Kerja ke Korea (G to G)</option></select></div>
+                            <div><button type="submit" class="w-full bg-[#DD1F26] text-white px-6 py-3 rounded-lg font-semibold text-lg hover:bg-[#D8A941] transition-colors">Kirim Pendaftaran</button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#001839] text-slate-300 pt-16 pb-8">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
+                <!-- Kolom Alamat Pusat -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Kantor Pusat</h3>
+                    <p class="text-slate-400 text-sm">
+                        Jl. Pendidikan No. 123, Kec. Cerdas,
+                        <br>Kota Harapan, Indonesia 15412
+                    </p>
+                </div>
+                <!-- Kolom Alamat Purwokerto -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Kantor Cabang</h3>
+                    <p class="text-slate-400 text-sm">
+                        Jl. Putri Regency,
+                        <br>Purwokerto, Jawa Tengah
+                    </p>
+                </div>
+                <!-- Kolom Kontak -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Hubungi Kami</h3>
+                    <a href="https://wa.me/6281234567890" target="_blank" class="flex items-center justify-center md:justify-start text-slate-400 hover:text-white transition-colors text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mr-2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>+62 812-3456-7890</span>
+                    </a>
+                </div>
+                <!-- Kolom Media Sosial -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Ikuti Kami</h3>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="#" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.793 2.013 10.147 2 12.315 2zm-1.161 1.545a6.437 6.437 0 00-1.229.31c-.518.2-.94.45-1.374.884-.434.434-.684.856-.884 1.374-.31 1.229-.31 2.825-.31 4.388s0 3.159.31 4.388c.2.518.45.94.884 1.374.434.434.856.684 1.374.884 1.229.31 2.825.31 4.388.31s3.159 0 4.388-.31c.518-.2.94-.45 1.374-.884.434-.434.684-.856.884-1.374.31-1.229.31-2.825.31-4.388s0-3.159-.31-4.388c-.2-.518-.45-.94-.884-1.374-.434-.434-.856-.684-1.374-.884-1.229-.31-2.825-.31-4.388-.31s-3.159 0-4.388.31zM12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5zM12 14a2 2 0 110-4 2 2 0 010 4zm6.4-8.85a.938.938 0 100-1.875.938.938 0 000 1.875z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="#" target="_blank" class="text-slate-400 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.975 1.625a10.35 10.35 0 100 20.7 10.35 10.35 0 000-20.7zM22.35 12.188a10.35 10.35 0 11-19.462-4.525 10.35 10.35 0 0119.462 4.525zM15.388 8.925c.238 0 .463.013.688.025v2.338c-.213 0-.425-.013-.638-.013a2.688 2.688 0 00-2.687 2.688v3.6h-2.35V8.95h2.35v1.612a3.425 3.425 0 013.025-1.637z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-700 text-center text-slate-500">
+                <p>&copy; 2025 LPK Yamaguchi Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Program Modal Structure -->
+    <div id="program-modal" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl transform transition-all duration-300 scale-95">
+            <div class="flex justify-between items-center p-6 border-b border-slate-200"><h3 id="modal-title" class="text-2xl font-bold text-slate-900">Judul Program</h3><button id="close-modal-button" class="text-slate-500 hover:text-slate-800 text-3xl leading-none">&times;</button></div>
+            <div class="p-6 modal-body">
+                <p id="modal-description" class="text-slate-600 mb-6">Deskripsi detail program akan muncul di sini.</p>
+                <div id="modal-sectors-container" class="mb-6"><h4 class="text-lg font-semibold text-slate-800 mb-3">Jenis Pekerjaan Tersedia</h4><div id="modal-sectors" class="flex flex-wrap gap-2"></div></div>
+                
+                <h4 class="text-lg font-semibold text-slate-800 mb-3">Persyaratan</h4>
+                <ul id="modal-requirements" class="list-disc list-inside space-y-1 text-slate-600 mb-6"></ul>
+
+                <div id="modal-proses-container" class="mb-6">
+                    <h4 class="text-lg font-semibold text-slate-800 mb-3">Proses Program</h4>
+                    <div id="modal-proses" class="flex flex-col space-y-4"></div>
+                </div>
+
+                <h4 class="text-lg font-semibold text-slate-800 mb-3">Rincian Biaya</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-100"><tr><th class="p-3 font-semibold text-slate-700">Deskripsi</th><th class="p-3 font-semibold text-slate-700 text-right">Biaya</th></tr></thead>
+                        <tbody id="modal-costs"></tbody>
+                    </table>
+                </div>
+                 <div class="mt-4 p-3 text-sm text-slate-600 bg-yellow-50 border border-yellow-200 rounded-lg"><strong>Catatan:</strong> Biaya di atas adalah estimasi dan dapat berubah. Hubungi kami untuk informasi lebih lanjut.</div>
+            </div>
+            <div class="p-6 bg-slate-50 border-t border-slate-200 rounded-b-xl"><a href="#daftar" id="modal-daftar-button" class="w-full block text-center bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Daftar Program Ini</a></div>
+        </div>
+    </div>
+    
+    <!-- Gallery Lightbox Structure -->
+    <div id="gallery-lightbox" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm flex items-center justify-center p-4 z-[60] hidden opacity-0">
+        <div class="relative">
+            <button id="close-gallery-button" class="absolute -top-12 right-0 text-white text-4xl hover:text-slate-300">&times;</button>
+            <img id="lightbox-image" src="" alt="Galeri Kegiatan" class="rounded-lg shadow-2xl">
+            <button id="prev-gallery-button" class="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-12 text-white text-4xl hover:text-slate-300 p-2">‹</button>
+            <button id="next-gallery-button" class="absolute top-1/2 right-0 -translate-y-1/2 translate-x-12 text-white text-4xl hover:text-slate-300 p-2">›</button>
+            <div id="lightbox-caption" class="text-center text-white mt-2 text-lg"></div>
+        </div>
+    </div>
+
+
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize AOS
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+
+            // --- PROGRAM MODAL SCRIPT ---
+            const programData = {
+                'ssw': { 
+                    title: '🇯🇵 Tokutei Ginou (SSW)', 
+                    details: {
+                        id: {
+                            description: 'Program visa kerja untuk tenaga kerja asing dengan keahlian spesifik di 14 sektor industri di Jepang. Program ini memungkinkan Anda bekerja hingga 5 tahun dengan hak dan gaji setara pekerja Jepang.', 
+                            sectors: ['Perawatan (Kaigo)', 'Manufaktur Makanan & Minuman', 'Konstruksi', 'Perhotelan', 'Pertanian', 'Perikanan', 'Restoran'], 
+                            proses: ["Konsultasi dan pemilihan bidang pekerjaan.","Pelatihan bahasa Jepang intensif hingga level N4.","Mengikuti dan lulus ujian bahasa (JFT-Basic/JLPT N4).","Mengikuti dan lulus ujian keterampilan (SSW) sesuai bidang.","Proses interview dengan perusahaan Jepang.","Pengurusan Certificate of Eligibility (CoE) dan Visa.","Pembekalan akhir dan keberangkatan ke Jepang."],
+                            requirements: ['Usia 18 - 40 tahun', 'Lulus SMA/SMK sederajat', 'Sehat jasmani dan rohani', 'Lulus ujian JFT-Basic (A2) atau JLPT (N4)', 'Lulus ujian keterampilan (SSW) sesuai bidang'], 
+                            costs: [{ item: 'Biaya Pendaftaran', price: 'Rp 350.000' }, { item: 'Pelatihan Bahasa & Keterampilan<br><small class="text-slate-500 font-normal">(Bisa diangsur)</small>', price: 'Rp 7.000.000' }, { item: 'Ujian Sertifikasi Bahasa', price: 'Rp 550.000' }, { item: 'Ujian Keterampilan SSW', price: 'Rp 450.000' }, { item: 'Pengurusan Dokumen & CoE<br><small class="text-slate-500 font-normal">(Jika Lolos Wawancara)</small>', price: 'Rp 30.000.000' }], 
+                            total: 'Rp 38.350.000' 
+                        }
+                    }
+                },
+                'magang': { 
+                    title: '🇯🇵 Ginou Jisshu (Magang)', 
+                    details: {
+                        id: {
+                            description: 'Program magang teknis selama 1-3 tahun untuk transfer teknologi, keterampilan, dan pengetahuan dari perusahaan Jepang. Peserta akan mendapatkan tunjangan hidup dan pengalaman kerja internasional.', 
+                            sectors: ['Pengelasan (Welding)', 'Permesinan (Machining)', 'Otomotif', 'Elektronik', 'Pengolahan Makanan', 'Tekstil', 'Konstruksi'], 
+                            proses: ["Pendaftaran dan seleksi awal (fisik & wawancara).","Pelatihan bahasa dan budaya Jepang terpusat (3-4 bulan).","Medical check-up menyeluruh.","Pencocokan dengan perusahaan penerima di Jepang.","Pengurusan dokumen dan visa magang.","Keberangkatan dan pelatihan lanjutan di Jepang."],
+                            requirements: ['Usia 19 - 29 tahun', 'Pendidikan minimal SMA/SMK', 'Tidak memiliki riwayat penyakit kronis', 'Lulus seleksi fisik dan wawancara', 'Siap mengikuti pelatihan pra-keberangkatan'], 
+                            costs: [{ item: 'Biaya Pendaftaran & Seleksi', price: 'Rp 1.000.000' }, { item: 'Pelatihan Pra-Keberangkatan<br><small class="text-slate-500 font-normal">(bisa diangsur)</small>', price: 'Rp 7.000.000' }, { item: 'Medical Check-Up', price: 'Rp 1.500.000' }, { item: 'Pengurusan Paspor & Visa', price: 'Rp 2.500.000' }], 
+                            total: 'Rp 12.000.000' 
+                        }
+                    }
+                },
+                'engineer': { 
+                    title: '🇯🇵 Engineer (Teknik)', 
+                    details: {
+                        id: {
+                            description: 'Visa kerja profesional untuk lulusan D3/S1 Teknik yang ingin berkarir di perusahaan Jepang. Visa ini memungkinkan untuk bekerja jangka panjang dan membawa keluarga.', 
+                            sectors: ['Teknik Informatika (IT)', 'Teknik Mesin', 'Teknik Listrik', 'Desain CAD', 'Konstruksi & Sipil'], 
+                            proses: ["Pendaftaran dan seleksi dokumen (CV & Ijazah).","Tes kemampuan bahasa Jepang (minimal N3).","Interview dengan LPK dan perusahaan Jepang.","Penandatanganan kontrak kerja.","Pengurusan Certificate of Eligibility (CoE) dan Visa Engineer.","Persiapan akhir dan keberangkatan ke Jepang."],
+                            requirements: ['Lulusan D3/S1 Teknik (sesuai bidang)', 'Memiliki sertifikat JLPT N3/N2', 'Pengalaman kerja di bidang terkait (diutamakan)', 'Sehat jasmani dan rohani'], 
+                            costs: [{ item: 'Biaya Konsultasi & Matching', price: 'Rp 5.000.000' }, { item: 'Penerjemahan Dokumen Resmi', price: 'Rp 2.000.000' }, { item: 'Pengurusan Visa & Dokumen', price: 'Rp 8.000.000' }], 
+                            total: 'Rp 15.000.000' 
+                        }
+                    }
+                },
+                'studi': { 
+                    title: '🇯🇵 Nihonggo Gakkou (Sekolah Bahasa Jepang)', 
+                    details: {
+                        id: {
+                            description: 'Program bimbingan lengkap untuk melanjutkan pendidikan di Jepang, baik di sekolah bahasa maupun universitas. Kami membantu mulai dari pemilihan sekolah, pendaftaran, hingga persiapan keberangkatan.', 
+                            proses: ["Konsultasi pemilihan sekolah dan jurusan.","Persiapan dan pendaftaran dokumen ke sekolah tujuan.","Proses seleksi oleh pihak sekolah.","Penerbitan Letter of Acceptance (LoA).","Pengurusan visa pelajar.","Persiapan akomodasi dan keberangkatan."],
+                            requirements: ['Lulus SMA/SMK (untuk sekolah bahasa)', 'Lulus S1 (untuk program pascasarjana)', 'Memiliki kemampuan finansial yang cukup', 'Motivasi belajar yang tinggi'], 
+                            costs: [{ item: 'Biaya Konsultasi & Pendaftaran Sekolah', price: 'Rp 3.000.000' }, { item: 'Penerjemahan Dokumen', price: 'Rp 1.500.000' }, { item: 'Bimbingan Aplikasi Visa Pelajar', price: 'Rp 2.000.000' }, { item: 'Biaya Sekolah (dibayar langsung ke sekolah)', price: '¥700,000 - ¥850,000 / tahun' }], 
+                            total: 'Rp 6.500.000 (diluar biaya sekolah)' 
+                        }
+                    }
+                },
+                'korea': { 
+                    title: '🇰🇷 Kerja ke Korea (G to G)', 
+                    details: {
+                        id: {
+                            description: 'Program resmi pemerintah (Government to Government) untuk bekerja di sektor manufaktur dan perikanan di Korea Selatan dengan visa E-9. Proses seleksi dilakukan melalui ujian EPS-TOPIK.', 
+                            sectors: ['Manufaktur (Pabrik)', 'Perikanan (Fishing)', 'Jasa (Servis)', 'Pengelasan'], 
+                            proses: ["Pelatihan bahasa Korea dan persiapan ujian EPS-TOPIK.","Mendaftar dan mengikuti ujian EPS-TOPIK yang diadakan oleh BP2MI.","Setelah lulus, mengirimkan data lamaran kerja secara online.","Menunggu Standard Labor Contract (SLC) dari perusahaan Korea.","Mengikuti Preliminary Training dan pengurusan visa.","Terbang ke Korea Selatan."],
+                            requirements: ['Usia 18 - 39 tahun', 'Pendidikan minimal SMP sederajat', 'Lulus ujian EPS-TOPIK (Reading & Listening)', 'Tidak buta warna (total maupun parsial)', 'Tidak pernah dihukum penjara', 'Tidak memiliki catatan deportasi dari Korea Selatan','Tidak memiliki penyakit menular (TBC)','Tidak Memiliki riwayat patah tulang'], 
+                            costs: [{ item: 'Biaya Pendaftaran', price: 'Rp 350.000' }, { item: 'Pelatihan Bahasa Korea <br><small class="text-slate-500 font-normal">(Bisa diangsur)</small>', price: 'Rp 8.500.000' }, { item: 'Pendaftaran Ujian EPS-TOPIK Tahap 1<br><small class="text-slate-500 font-normal">(Termasuk Akomodasi)</small>', price: 'Rp 2.000.000' }, { item: 'Pendaftaran Ujian EPS-TOPIK Tahap 2<br><small class="text-slate-500 font-normal">(Termasuk Akomodasi)</small>', price: 'Rp 1.500.000' }, { item: 'Medical Check-Up, Pembuatan Pasport dan sending data ', price: 'Rp 5.500.000' }], 
+                            total: 'Rp 17.850.000' 
+                        }
+                    }
+                }
+            };
+            const programModal = document.getElementById('program-modal');
+            const programModalContent = programModal.querySelector('.transform');
+            const closeModalButton = document.getElementById('close-modal-button');
+            const openModalButtons = document.querySelectorAll('.open-modal-button');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDescription = document.getElementById('modal-description');
+            const modalSectorsContainer = document.getElementById('modal-sectors-container');
+            const modalSectors = document.getElementById('modal-sectors');
+            const modalProsesContainer = document.getElementById('modal-proses-container');
+            const modalProses = document.getElementById('modal-proses');
+            const modalRequirements = document.getElementById('modal-requirements');
+            const modalCosts = document.getElementById('modal-costs');
+            const modalDaftarButton = document.getElementById('modal-daftar-button');
+
+            const openProgramModal = (programKey) => {
+                const data = programData[programKey].details['id']; // Always use Indonesian
+                if (!data) return;
+                modalTitle.textContent = programData[programKey].title;
+                modalDescription.textContent = data.description;
+                if (data.sectors && data.sectors.length > 0) {
+                    modalSectorsContainer.style.display = 'block';
+                    modalSectors.innerHTML = '';
+                    data.sectors.forEach(sector => {
+                        const span = document.createElement('span');
+                        span.className = 'bg-gray-200 text-gray-800 text-sm font-medium px-3 py-1 rounded-full';
+                        span.textContent = sector;
+                        modalSectors.appendChild(span);
+                    });
+                } else {
+                    modalSectorsContainer.style.display = 'none';
+                }
+                
+                modalRequirements.innerHTML = '';
+                data.requirements.forEach(req => {
+                    const li = document.createElement('li');
+                    li.textContent = req;
+                    modalRequirements.appendChild(li);
+                });
+
+                if (data.proses && data.proses.length > 0) {
+                    modalProsesContainer.style.display = 'block';
+                    modalProses.innerHTML = '';
+                    data.proses.forEach((step, index) => {
+                        const stepElement = document.createElement('div');
+                        const isLast = index === data.proses.length - 1;
+                        const bgColor = programKey === 'korea' ? 'bg-red-500' : 'bg-blue-500';
+                        stepElement.className = 'flex items-center';
+                        stepElement.innerHTML = `
+                            <div class="flex flex-col items-center mr-4">
+                                <div class="w-12 h-12 ${bgColor} text-white flex items-center justify-center font-bold text-xl rounded-full shadow">
+                                    ${index + 1}
+                                </div>
+                                ${!isLast ? '<div class="w-px h-8 bg-gray-300"></div>' : ''}
+                            </div>
+                            <div class="flex-grow bg-slate-50 p-4 rounded-lg shadow-sm">
+                                <p class="text-slate-700">${step}</p>
+                            </div>
+                        `;
+                        modalProses.appendChild(stepElement);
+                    });
+                } else {
+                    modalProsesContainer.style.display = 'none';
+                }
+
+                modalCosts.innerHTML = '';
+                data.costs.forEach(cost => {
+                    const row = `<tr class="border-b border-slate-200"><td class="p-3">${cost.item}</td><td class="p-3 text-right font-mono">${cost.price}</td></tr>`;
+                    modalCosts.innerHTML += row;
+                });
+                const totalRow = `<tr class="bg-slate-100 font-bold"><td class="p-3">Total (Estimasi)</td><td class="p-3 text-right font-mono">${data.total}</td></tr>`;
+                modalCosts.innerHTML += totalRow;
+                programModal.classList.remove('hidden');
+                setTimeout(() => {
+                    programModal.classList.remove('opacity-0');
+                    programModalContent.classList.remove('scale-95');
+                }, 10);
+            };
+
+            const closeProgramModal = () => {
+                programModal.classList.add('opacity-0');
+                programModalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    programModal.classList.add('hidden');
+                }, 300);
+            };
+
+            openModalButtons.forEach(button => button.addEventListener('click', () => openProgramModal(button.getAttribute('data-program'))));
+            closeModalButton.addEventListener('click', closeProgramModal);
+            programModal.addEventListener('click', (event) => { if (event.target === programModal) closeProgramModal(); });
+            modalDaftarButton.addEventListener('click', closeProgramModal);
+
+            // --- GALLERY LIGHTBOX SCRIPT (Diperbarui untuk galeri otomatis) ---
+            const galleryLightbox = document.getElementById('gallery-lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const closeGalleryButton = document.getElementById('close-gallery-button');
+            const scrollerImages = document.querySelectorAll('.scroller__img');
+            
+            scrollerImages.forEach(img => {
+                img.addEventListener('click', () => {
+                    lightboxImage.src = img.src;
+                    galleryLightbox.classList.remove('hidden');
+                    setTimeout(() => galleryLightbox.classList.remove('opacity-0'), 10);
+                });
+            });
+
+            function closeGallery() {
+                galleryLightbox.classList.add('opacity-0');
+                setTimeout(() => galleryLightbox.classList.add('hidden'), 300);
+            }
+
+            closeGalleryButton.addEventListener('click', closeGallery);
+            galleryLightbox.addEventListener('click', (e) => {
+                if (e.target === galleryLightbox) closeGallery();
+            });
+            // Navigasi prev/next di lightbox disederhanakan karena galeri sudah dinamis.
+            document.getElementById('prev-gallery-button').style.display = 'none';
+            document.getElementById('next-gallery-button').style.display = 'none';
+            document.getElementById('lightbox-caption').style.display = 'none';
+            
+            // --- COUNTER ANIMATION SCRIPT ---
+            const counters = document.querySelectorAll('.counter');
+            const speed = 200; 
+
+            const animateCounters = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        counters.forEach(counter => {
+                            const updateCount = () => {
+                                const target = +counter.getAttribute('data-target');
+                                const count = +counter.innerText;
+                                const inc = Math.ceil(target / speed);
+
+                                if (count < target) {
+                                    counter.innerText = count + inc;
+                                    setTimeout(updateCount, 20);
+                                } else {
+                                    counter.innerText = target;
+                                }
+                            };
+                            updateCount();
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(animateCounters, { threshold: 0.5 });
+            const statsSection = document.getElementById('statistik');
+            if (statsSection) {
+                observer.observe(statsSection);
+            }
+            
+            // --- MOBILE MENU SCRIPT ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            
+            // --- HEADER SCROLL EFFECT ---
+            const header = document.querySelector('header');
+            const logoText = header.querySelector('.font-logo');
+            // === PERUBAHAN DI SINI: Selector diubah menjadi lebih spesifik ===
+            const mainNavItems = header.querySelectorAll('.main-nav-item'); 
+            const mobileMenuBtnIcon = document.getElementById('mobile-menu-button');
+            const daftarButton = header.querySelector('a[href="#daftar"]');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.remove('bg-transparent');
+                    header.classList.add('bg-[#DD1F26]', 'shadow-lg');
+                    
+                    logoText.classList.add('text-white');
+                    logoText.classList.remove('text-blue-600');
+
+                    mainNavItems.forEach(item => {
+                        item.classList.remove('text-slate-600', 'hover:text-blue-600');
+                        item.classList.add('text-white', 'hover:text-slate-200');
+                    });
+
+                    mobileMenuBtnIcon.classList.remove('text-slate-700');
+                    mobileMenuBtnIcon.classList.add('text-white');
+                    
+                    daftarButton.classList.remove('bg-white', 'text-[#DD1F26]', 'hover:bg-slate-200');
+                    daftarButton.classList.add('bg-[#D8A941]', 'text-white', 'hover:bg-yellow-500');
+
+                } else {
+                    header.classList.add('bg-transparent');
+                    header.classList.remove('bg-[#DD1F26]', 'shadow-lg');
+
+                    logoText.classList.remove('text-blue-600');
+                    logoText.classList.add('text-white');
+
+                    mainNavItems.forEach(item => {
+                        item.classList.remove('text-slate-200', 'hover:text-white');
+                        item.classList.add('text-white', 'hover:text-slate-200');
+                    });
+                    
+                    mobileMenuBtnIcon.classList.remove('text-slate-700');
+                    mobileMenuBtnIcon.classList.add('text-white');
+                    
+                    daftarButton.classList.add('bg-white', 'text-[#DD1F26]', 'hover:bg-slate-200');
+                    daftarButton.classList.remove('bg-[#D8A941]', 'text-white', 'hover:bg-yellow-500');
+                }
+            });
+
+            // --- HERO CAROUSEL SCRIPT ---
+            const slides = document.querySelectorAll('.hero-slide');
+            const dotsContainer = document.getElementById('hero-dots');
+            let currentSlide = 0;
+            let slideInterval;
+
+            // Create dots
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.classList.add('w-3', 'h-3', 'rounded-full', 'transition-colors', 'duration-300');
+                dot.setAttribute('data-slide-to', i);
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = dotsContainer.querySelectorAll('button');
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.add('opacity-0');
+                    dots[i].classList.remove('bg-white');
+                    dots[i].classList.add('bg-white/50');
+                });
+
+                slides[index].classList.remove('opacity-0');
+                dots[index].classList.add('bg-white');
+                dots[index].classList.remove('bg-white/50');
+                currentSlide = index;
+            }
+
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            }
+
+            function startCarousel() {
+                stopCarousel(); // Stop any existing interval
+                slideInterval = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+            }
+
+            function stopCarousel() {
+                clearInterval(slideInterval);
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    const slideIndex = parseInt(e.target.getAttribute('data-slide-to'));
+                    showSlide(slideIndex);
+                    stopCarousel(); // Stop auto-play when user interacts
+                    startCarousel(); // Restart auto-play
+                });
+            });
+
+            // Initial setup
+            showSlide(0);
+            startCarousel();
+
+            // --- DROPDOWN SCRIPT ---
+            const dropdownButton = document.getElementById('kelas-dropdown-button');
+            const dropdownMenu = document.getElementById('kelas-dropdown-menu');
+
+            if (dropdownButton && dropdownMenu) {
+                dropdownButton.addEventListener('click', () => {
+                    dropdownMenu.classList.toggle('hidden');
+                });
+
+                window.addEventListener('click', (event) => {
+                    if (!dropdownButton.contains(event.target) && !dropdownMenu.contains(event.target)) {
+                        dropdownMenu.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

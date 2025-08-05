@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelas Bahasa Korea - LPK Yamaguchi Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Exo+2:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F9FAFB;
+            color: #333333;
+        }
+        .font-logo {
+            font-family: 'Exo 2', sans-serif;
+        }
+        /* Menghapus CSS hover untuk dropdown, karena sekarang dikontrol oleh JS */
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 left-0 right-0 z-50 transition-colors duration-300 bg-[#DD1F26] shadow-lg">
+        <div class="max-w-[1200px] mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="https://placehold.co/40x40/DD1F26/ffffff?text=Y" alt="Logo LPK Yamaguchi" class="h-10 w-10 rounded-full">
+                <span class="text-2xl font-bold text-white font-logo tracking-wide">
+                    LPK YAMAGUCHI
+                </span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="tentang-kami.html" class="text-white hover:text-slate-200 transition-colors duration-300">Tentang Kami</a>
+                <!-- === PERUBAHAN DI SINI: Dropdown Kelas === -->
+                <div class="relative">
+                    <button id="kelas-dropdown-button" class="text-white hover:text-slate-200 transition-colors duration-300 flex items-center gap-1">
+                        Kelas
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="kelas-dropdown-menu" class="absolute hidden bg-white text-black mt-2 py-2 w-48 rounded-lg shadow-xl">
+                        <a href="kelas-jepang.html" class="block px-4 py-2 text-sm hover:bg-gray-100">Kelas Bahasa Jepang</a>
+                        <a href="kelas-korea.html" class="block px-4 py-2 text-sm hover:bg-gray-100">Kelas Bahasa Korea</a>
+                    </div>
+                </div>
+                <a href="index.html#program" class="text-white hover:text-slate-200 transition-colors duration-300">Program</a>
+                <a href="index.html#alur" class="text-white hover:text-slate-200 transition-colors duration-300">Alur</a>
+                <a href="index.html#testimoni" class="text-white hover:text-slate-200 transition-colors duration-300">Testimoni</a>
+                <a href="index.html#galeri" class="text-white hover:text-slate-200 transition-colors duration-300">Galeri</a>
+                <a href="index.html#alamat" class="text-white hover:text-slate-200 transition-colors duration-300">Alamat</a>
+            </nav>
+            <a href="index.html#daftar" class="hidden md:block bg-[#D8A941] text-white px-5 py-2 rounded-full hover:bg-yellow-500 transition-all duration-300 transform hover:scale-105 shadow hover:shadow-lg">
+                Daftar Sekarang
+            </a>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-6 pb-4">
+            <a href="tentang-kami.html" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Tentang Kami</a>
+             <div class="py-2">
+                <span class="font-semibold text-slate-800">Kelas</span>
+                <a href="kelas-jepang.html" class="block py-2 pl-4 text-sm text-slate-500 hover:text-[#DD1F26]">Bahasa Jepang</a>
+                <a href="kelas-korea.html" class="block py-2 pl-4 text-sm text-slate-500 hover:text-[#DD1F26]">Bahasa Korea</a>
+            </div>
+            <a href="index.html#program" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Program</a>
+            <a href="index.html#alur" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Alur</a>
+            <a href="index.html#testimoni" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Testimoni</a>
+            <a href="index.html#galeri" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Galeri</a>
+            <a href="index.html#alamat" class="block py-2 text-slate-600 hover:text-[#DD1F26]">Alamat</a>
+            <a href="index.html#daftar" class="block mt-4 w-full text-center bg-[#DD1F26] text-white px-5 py-2 rounded-full hover:bg-[#D8A941]">
+                Daftar Sekarang
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header Section -->
+        <section class="relative bg-blue-800 text-white py-20 md:py-32">
+            <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image: url('https://placehold.co/1920x1080/003366/ffffff?text=Pola+Korea');"></div>
+            <div class="max-w-[1200px] mx-auto px-6 text-center relative z-10" data-aos="fade-up">
+                <h1 class="text-4xl md:text-6xl font-bold">Kelas Bahasa Korea</h1>
+                <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto">Siapkan diri Anda untuk program G-to-G ke Korea dengan menguasai Hangeul dan percakapan sehari-hari.</p>
+            </div>
+        </section>
+
+        <!-- Content Section -->
+        <section class="py-20 bg-white">
+            <div class="max-w-[1200px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Main Content -->
+                <div class="lg:col-span-2">
+                    <div class="space-y-10">
+                        <!-- Waktu Pembelajaran -->
+                        <div data-aos="fade-up">
+                            <h2 class="text-3xl font-bold text-black mb-4">Waktu Pembelajaran</h2>
+                            <p class="text-gray-600 mb-4">Program kami difokuskan pada persiapan ujian EPS-TOPIK dengan jadwal yang terstruktur untuk hasil maksimal.</p>
+                            <ul class="list-disc list-inside space-y-2 text-gray-700">
+                                <li><strong>Kelas Intensif Pagi:</strong> Senin - Jumat, 08:00 - 15:00 WIB</li>
+                                <li><strong>Kelas Intensif Malam:</strong> Senin - Jumat, 18:30 - 21:30 WIB</li>
+                                <li><strong>Durasi Program:</strong> 3-4 Bulan (tergantung kecepatan belajar siswa)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Target Belajar -->
+                        <div data-aos="fade-up">
+                            <h2 class="text-3xl font-bold text-black mb-4">Target Belajar</h2>
+                            <p class="text-gray-600 mb-4">Fokus utama kami adalah memastikan setiap siswa siap dan percaya diri untuk menghadapi ujian EPS-TOPIK dan mampu berkomunikasi dasar saat tiba di Korea.</p>
+                            <div class="space-y-4">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h3 class="font-bold text-lg text-blue-600">Penguasaan Hangeul</h3>
+                                    <p class="text-sm text-gray-600">Mampu membaca dan menulis aksara Korea (Hangeul) dengan lancar dalam 1 minggu pertama.</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h3 class="font-bold text-lg text-blue-600">Lulus Ujian EPS-TOPIK</h3>
+                                    <p class="text-sm text-gray-600">Mencapai skor kelulusan yang ditetapkan oleh HRD Korea melalui latihan soal intensif (membaca dan mendengar).</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h3 class="font-bold text-lg text-blue-600">Percakapan Dasar</h3>
+                                    <p class="text-sm text-gray-600">Menguasai frasa dan percakapan dasar yang dibutuhkan untuk kehidupan dan pekerjaan di Korea Selatan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="lg:col-span-1">
+                    <div class="sticky top-28 space-y-8">
+                        <!-- Sekilas Tentang Bahasa Korea -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg border" data-aos="fade-left">
+                            <h3 class="text-2xl font-bold text-black mb-4">Sekilas Tentang Bahasa Korea</h3>
+                            <img src="https://placehold.co/600x400/003366/ffffff?text=Gyeongbokgung" alt="Istana Gyeongbokgung Korea" class="rounded-lg mb-4 w-full h-40 object-cover">
+                            <p class="text-gray-600 text-sm">
+                                Bahasa Korea (한국어, Hangugeo) dikenal dengan sistem alfabetnya yang sangat logis dan mudah dipelajari, yaitu <strong>Hangeul</strong> (한글). Diciptakan pada abad ke-15 oleh Raja Sejong, Hangeul dirancang agar mudah dipelajari oleh semua kalangan. Tata bahasanya memiliki struktur Subjek-Objek-Predikat, yang mungkin berbeda dari bahasa Indonesia, namun sangat konsisten. Bahasa Korea adalah kunci untuk memahami budaya K-Pop, drama, dan etos kerja masyarakat Korea.
+                            </p>
+                        </div>
+                        <!-- CTA -->
+                        <div class="bg-blue-50 p-6 rounded-xl shadow-lg border border-blue-200 text-center" data-aos="fade-left" data-aos-delay="100">
+                            <h3 class="text-xl font-bold text-black mb-2">Siap ke Korea?</h3>
+                            <p class="text-gray-600 mb-4">Wujudkan impian Anda bekerja di Korea Selatan!</p>
+                            <a href="index.html#daftar" class="w-full block bg-[#DD1F26] text-white px-5 py-3 rounded-full hover:bg-[#D8A941] transition-all duration-300 transform hover:scale-105 shadow hover:shadow-lg">
+                                Daftar Kelas Korea
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#002D15] text-slate-300 pt-16 pb-8">
+        <div class="max-w-[1200px] mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Kantor Pusat</h3>
+                    <p class="text-slate-400 text-sm">
+                        Jl. Pendidikan No. 123, Kec. Cerdas,
+                        <br>Kota Harapan, Indonesia 15412
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Kantor Cabang</h3>
+                    <p class="text-slate-400 text-sm">
+                        Jl. Putri Regency,
+                        <br>Purwokerto, Jawa Tengah
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Hubungi Kami</h3>
+                    <a href="https://wa.me/6281234567890" target="_blank" class="flex items-center justify-center md:justify-start text-slate-400 hover:text-white transition-colors text-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mr-2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <span>+62 812-3456-7890</span>
+                    </a>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Ikuti Kami</h3>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" target="_blank" class="text-slate-400 hover:text-white transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                        <a href="#" target="_blank" class="text-slate-400 hover:text-white transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.012-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.793 2.013 10.147 2 12.315 2zm-1.161 1.545a6.437 6.437 0 00-1.229.31c-.518.2-.94.45-1.374.884-.434.434-.684.856-.884 1.374-.31 1.229-.31 2.825-.31 4.388s0 3.159.31 4.388c.2.518.45.94.884 1.374.434.434.856.684 1.374.884 1.229.31 2.825.31 4.388.31s3.159 0 4.388-.31c.518-.2.94-.45 1.374-.884.434-.434.684-.856.884-1.374.31-1.229.31-2.825.31-4.388s0-3.159-.31-4.388c-.2-.518-.45-.94-.884-1.374-.434-.434-.856-.684-1.374-.884-1.229-.31-2.825-.31-4.388-.31s-3.159 0-4.388.31zM12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5zM12 14a2 2 0 110-4 2 2 0 010 4zm6.4-8.85a.938.938 0 100-1.875.938.938 0 000 1.875z" clip-rule="evenodd" /></svg></a>
+                        <a href="#" target="_blank" class="text-slate-400 hover:text-white transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.975 1.625a10.35 10.35 0 100 20.7 10.35 10.35 0 000-20.7zM22.35 12.188a10.35 10.35 0 11-19.462-4.525 10.35 10.35 0 0119.462 4.525zM15.388 8.925c.238 0 .463.013.688.025v2.338c-.213 0-.425-.013-.638-.013a2.688 2.688 0 00-2.687 2.688v3.6h-2.35V8.95h2.35v1.612a3.425 3.425 0 013.025-1.637z"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-700 text-center text-slate-500">
+                <p>&copy; 2025 LPK Yamaguchi Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50
+            });
+
+            // --- MOBILE MENU SCRIPT ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+            // === PERUBAHAN DI SINI: DROPDOWN SCRIPT ===
+            const dropdownButton = document.getElementById('kelas-dropdown-button');
+            const dropdownMenu = document.getElementById('kelas-dropdown-menu');
+
+            if (dropdownButton && dropdownMenu) {
+                dropdownButton.addEventListener('click', () => {
+                    dropdownMenu.classList.toggle('hidden');
+                });
+
+                // Menutup dropdown jika klik di luar area dropdown
+                window.addEventListener('click', (event) => {
+                    if (!dropdownButton.contains(event.target) && !dropdownMenu.contains(event.target)) {
+                        dropdownMenu.classList.add('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
